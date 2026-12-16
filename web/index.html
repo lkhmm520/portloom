@@ -12,6 +12,38 @@
 </head>
 <body>
   <div id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <div class="login-backdrop" aria-hidden="true">
+      <div class="login-orb login-orb-a"></div>
+      <div class="login-orb login-orb-b"></div>
+      <div class="login-orb login-orb-c"></div>
+      <svg class="login-pattern" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="plWaveA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0A84FF" stop-opacity="0"/>
+            <stop offset="30%" stop-color="#0A84FF" stop-opacity="0.48"/>
+            <stop offset="70%" stop-color="#5E5CE6" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#40C8E0" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="plRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.34"/>
+            <stop offset="50%" stop-color="#40C8E0" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#5E5CE6" stop-opacity="0.32"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#plRing)" stroke-width="1">
+          <circle cx="720" cy="450" r="190" stroke-dasharray="3 7" opacity="0.62"/>
+          <circle cx="720" cy="450" r="310" opacity="0.5"/>
+          <circle cx="720" cy="450" r="440" stroke-dasharray="2 9" opacity="0.4"/>
+          <ellipse cx="720" cy="450" rx="520" ry="185" transform="rotate(-14 720 450)" opacity="0.42"/>
+          <ellipse cx="720" cy="450" rx="520" ry="185" transform="rotate(14 720 450)" opacity="0.42"/>
+        </g>
+        <path d="M-60 560 C 180 470, 350 620, 570 510 C 770 410, 970 545, 1190 410 C 1310 340, 1405 360, 1500 330" stroke="url(#plWaveA)" stroke-width="2"/>
+        <path d="M-40 310 C 220 380, 430 230, 680 330 C 900 420, 1110 265, 1480 345" stroke="url(#plWaveA)" stroke-width="1.35" opacity="0.68"/>
+        <circle cx="346" cy="366" r="4" fill="#0A84FF" opacity="0.7"/>
+        <circle cx="984" cy="334" r="4" fill="#0A84FF" opacity="0.7"/>
+        <circle cx="1092" cy="518" r="3.5" fill="#40C8E0" opacity="0.7"/>
+      </svg>
+    </div>
     <form id="login-form" class="login-card">
       <div class="login-toolbar">
         <div class="brand-mark" aria-hidden="true">TM</div>

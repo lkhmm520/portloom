@@ -132,7 +132,7 @@ exec "$@"
         (home / "compose.yml").write_text("# original Compose fixture\n")
         state.write_text("false\n")
         guard = subprocess.run([
-            str(installer), "--home", str(home), "--domain", domain, "--version", "0.5.0",
+            str(installer), "--home", str(home), "--domain", domain, "--version", "0.5.1",
             *[arg for key in ("WEB", "SSH", "HTTP", "HTTPS") for arg in (f"--{key.lower()}-port", ports[key])],
         ], env={**env, "PORTLOOM_GATEWAY_PORT": ports["GATEWAY"]}, capture_output=True, text=True)
         self.assertNotEqual(0, guard.returncode)
@@ -164,8 +164,8 @@ exec "$@"
                 assert member is not None, name
                 with member:
                     self.assertEqual(expected, member.read())
-        self.assertEqual(saved_env, (home / "native-upgrade-backup-0.5.0/.env").read_text())
-        self.assertIn("portloom-server:0.5.0\n", (home / ".env").read_text())
+        self.assertEqual(saved_env, (home / "native-upgrade-backup-0.5.1/.env").read_text())
+        self.assertIn("portloom-server:0.5.1\n", (home / ".env").read_text())
 
 
 class BeginnerComposeOnboardingTest(unittest.TestCase):
@@ -226,8 +226,8 @@ class BeginnerComposeOnboardingTest(unittest.TestCase):
     def test_beginner_template_is_repeatable_pinned_and_token_safe(self):
         compose = (ROOT / "examples" / "compose.yml").read_text()
         env_template = (ROOT / "examples" / "compose.env.example").read_text()
-        self.assertIn("ghcr.io/lkhmm520/portloom-server:0.5.0", compose)
-        self.assertIn("ghcr.io/lkhmm520/portloom-sshd:0.5.0", compose)
+        self.assertIn("ghcr.io/lkhmm520/portloom-server:0.5.1", compose)
+        self.assertIn("ghcr.io/lkhmm520/portloom-sshd:0.5.1", compose)
         self.assertNotIn(":latest", compose)
         self.assertIn("./data/server:/data", compose)
         self.assertIn("./data/ssh-auth:/auth", compose)
@@ -283,7 +283,7 @@ class BeginnerComposeOnboardingTest(unittest.TestCase):
         for relative in current_pages:
             text = (ROOT / relative).read_text()
             with self.subTest(path=relative):
-                self.assertIn("0.5.0", text)
+                self.assertIn("0.5.1", text)
                 self.assertNotIn("0.4.0", text)
                 self.assertNotIn("0.4.1", text)
                 self.assertNotIn("0.4.2", text)

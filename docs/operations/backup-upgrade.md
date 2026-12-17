@@ -49,7 +49,7 @@ v0.4 首次启动会增加路由字段/索引，并把早期版本的 legacy `ht
 
 ## 在 NAS 本地执行切换预检
 
-切换 VPS 前，可在 NAS 上运行 `portloomctl plan`，对比两台 PortLoom Server 的路由清单。发布后可从 GitHub Release 下载对应的 v0.5.0 Linux 二进制并对照 `SHA256SUMS` 校验，也可从候选版源码构建：
+切换 VPS 前，可在 NAS 上运行 `portloomctl plan`，对比两台 PortLoom Server 的路由清单。发布后可从 GitHub Release 下载对应的 v0.5.1 Linux 二进制并对照 `SHA256SUMS` 校验，也可从候选版源码构建：
 
 ```bash
 go build -o ./portloomctl ./cmd/portloomctl
@@ -103,11 +103,11 @@ go build -o ./portloomctl ./cmd/portloomctl
 | `1` | JSON 中 `status: "blocked"`：请查看 `blockers`；如果清单读取失败，则仅在 stderr 输出错误。 |
 | `2` | 调用参数或本地配置无效，不输出清单报告。 |
 
-请核对 JSON 中的 `group`（仅在使用 `--group` 时出现）、展开后的 `hosts` 和 `routes` 是否符合预期。若报告包含内部地址，请勿公开。**预览不代表切换已就绪，也不是切换授权。** 清单读取不是原子快照，组名和报告也不会通过哈希或 CAS（比较并交换）锁定清单。`checks` 将 SSH、业务 TLS、公网可达性和 DNS 标记为 `not_performed`；变更前需另行验证。`plan` 始终返回 `execute: "unavailable"`，没有 `apply` 命令；预检不会修改路由、Agent、服务或 DNS。Linux 的 `switch` 使用独立的操作配置，不能直接执行 `plan`。前提与限制见 [v0.5.0 发布说明](./release-v0.5.0.md)。
+请核对 JSON 中的 `group`（仅在使用 `--group` 时出现）、展开后的 `hosts` 和 `routes` 是否符合预期。若报告包含内部地址，请勿公开。**预览不代表切换已就绪，也不是切换授权。** 清单读取不是原子快照，组名和报告也不会通过哈希或 CAS（比较并交换）锁定清单。`checks` 将 SSH、业务 TLS、公网可达性和 DNS 标记为 `not_performed`；变更前需另行验证。`plan` 始终返回 `execute: "unavailable"`，没有 `apply` 命令；预检不会修改路由、Agent、服务或 DNS。Linux 的 `switch` 使用独立的操作配置，不能直接执行 `plan`。前提与限制见 [v0.5.1 发布说明](./release-v0.5.0.md)。
 
-## v0.4.6 → v0.5.0 Server 升级
+## v0.4.6 → v0.5.1 Server 升级
 
-现有 v0.4.6 安装器托管栈应在维护窗口内升级。备份前暂停业务流量和管理写入，验证升级成功后再恢复。不要让两个 Server 进程共用同一个数据库。v0.5.0 制品发布前，下列命令仅供候选版验收。首次成功变更发布闸门后，不得用 v0.4.6 恢复，请参见下文的降级保护说明。
+现有 v0.4.6 安装器托管栈应在维护窗口内升级。备份前暂停业务流量和管理写入，验证升级成功后再恢复。不要让两个 Server 进程共用同一个数据库。v0.5.1 制品发布前，下列命令仅供候选版验收。首次成功变更发布闸门后，不得用 v0.4.6 恢复，请参见下文的降级保护说明。
 
 将安装器下载到安装目录之外的工作目录：
 
@@ -146,13 +146,13 @@ curl -fsSLo install-server.sh https://docs.look4i.com/install-server.sh && chmod
   PORTLOOM_GATEWAY_PORT="$SERVER_GATEWAY_PORT" "$installer" \
     --domain "$SERVER_DOMAIN" --home "$SERVER_HOME" --web-port "$SERVER_WEB_PORT" \
     --ssh-port "$SERVER_SSH_PORT" --http-port "$SERVER_HTTP_PORT" \
-    --https-port "$SERVER_HTTPS_PORT" --version 0.5.0
+    --https-port "$SERVER_HTTPS_PORT" --version 0.5.1
 )
 ```
 
 `stop` 停止服务但保留旧容器，以便离线备份。`start` 恢复同一组旧容器，不重建容器也不拉取镜像。这一步不可省略：即使不可变镜像 ID 匹配，安装器也会拒绝已停止的容器。由安装器替换正在运行的旧容器；不要运行 `down`，也不要启动另一套 Server。备份或校验失败时，命令会在 `start` 和升级前中止；修复备份问题再继续。请妥善保护包含凭据和 SSH 密钥的归档，并保留 `images.txt` 记录的旧镜像以供恢复。
 
-安装器会解析并持久化不可变镜像 ID、生成候选配置、创建 `native-upgrade-backup-0.5.0/` 配置备份、用 Compose `up -d` 更新，并实际访问 HTTPS `/healthz`；启动验证失败时会尝试恢复旧配置并用旧镜像 ID 重启；不会恢复 Server 数据。同名备份目录已存在会拒绝继续。
+安装器会解析并持久化不可变镜像 ID、生成候选配置、创建 `native-upgrade-backup-0.5.1/` 配置备份、用 Compose `up -d` 更新，并实际访问 HTTPS `/healthz`；启动验证失败时会尝试恢复旧配置并用旧镜像 ID 重启；不会恢复 Server 数据。同名备份目录已存在会拒绝继续。
 
 从不含 stream-edge 值的 v0.3 安装首次迁移时，可追加 `--disable-tcp-edge` 写入 `off`。已有 `.env` 的非空值会被安装器保留，后续重跑参数不是通用开关；如需变更，应先备份并审查安装目录中的 `.env`/Compose。启用 stream edge 时只放行实际路由端口，不要开放整个范围。
 
@@ -168,14 +168,14 @@ curl -fsSLo install-server.sh https://docs.look4i.com/install-server.sh && chmod
 )
 ```
 
-确认旧 Web 路由在数据库迁移后显示为 HTTPS、`/api/v1/system` 为 0.5.0、Dashboard 指标出现，并验证真正的明文 HTTP、HTTPS、TCP、UDP、路径与额外端口。
+确认旧 Web 路由在数据库迁移后显示为 HTTPS、`/api/v1/system` 为 0.5.1、Dashboard 指标出现，并验证真正的明文 HTTP、HTTPS、TCP、UDP、路径与额外端口。
 
 ## 从 v0.2.x Caddy 安装迁移
 
 ```bash
 ./install-server.sh \
   --domain example.com \
-  --version 0.5.0 \
+  --version 0.5.1 \
   --migrate-native-edge
 ```
 

@@ -2,19 +2,58 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="description" content="PortLoom administration console" data-i18n-content="meta.description">
   <title>PortLoom</title>
-  <link rel="stylesheet" href="/assets/app.css?v=entry-nodes-1">
-  <script defer src="/assets/i18n.js?v=entry-nodes-1"></script>
-  <script defer src="/assets/app.js?v=entry-nodes-1"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=apple-ui-2">
+  <script defer src="/assets/i18n.js?v=apple-ui-2"></script>
+  <script defer src="/assets/app.js?v=apple-ui-2"></script>
 </head>
 <body>
   <div id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <div class="login-backdrop" aria-hidden="true">
+      <div class="login-orb login-orb-a"></div>
+      <div class="login-orb login-orb-b"></div>
+      <div class="login-orb login-orb-c"></div>
+      <svg class="login-pattern" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="plWaveA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0"/>
+            <stop offset="28%" stop-color="var(--accent)" stop-opacity="0.62"/>
+            <stop offset="72%" stop-color="var(--indigo)" stop-opacity="0.56"/>
+            <stop offset="100%" stop-color="var(--cyan)" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="plRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.46"/>
+            <stop offset="50%" stop-color="var(--cyan)" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="var(--indigo)" stop-opacity="0.44"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#plRing)" stroke-width="1.25">
+          <circle cx="720" cy="450" r="190" stroke-dasharray="3 7" opacity="0.72"/>
+          <circle cx="720" cy="450" r="310" opacity="0.58"/>
+          <circle cx="720" cy="450" r="440" stroke-dasharray="2 9" opacity="0.46"/>
+          <ellipse cx="720" cy="450" rx="520" ry="185" transform="rotate(-14 720 450)" opacity="0.5"/>
+          <ellipse cx="720" cy="450" rx="520" ry="185" transform="rotate(14 720 450)" opacity="0.5"/>
+        </g>
+        <path d="M-60 560 C 180 470, 350 620, 570 510 C 770 410, 970 545, 1190 410 C 1310 340, 1405 360, 1500 330" stroke="url(#plWaveA)" stroke-width="2.2"/>
+        <path d="M-40 310 C 220 380, 430 230, 680 330 C 900 420, 1110 265, 1480 345" stroke="url(#plWaveA)" stroke-width="1.5" opacity="0.75"/>
+        <circle cx="346" cy="366" r="4.5" fill="var(--accent)" opacity="0.78"/>
+        <circle cx="984" cy="334" r="4.5" fill="var(--accent)" opacity="0.78"/>
+        <circle cx="1092" cy="518" r="4" fill="var(--cyan)" opacity="0.78"/>
+      </svg>
+    </div>
     <form id="login-form" class="login-card">
       <div class="login-toolbar">
-        <div class="brand-mark" aria-hidden="true">TM</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path d="M18 14v36M28 14v36M38 14v36M48 14v36" stroke="currentColor" stroke-opacity="0.42" stroke-width="4" stroke-linecap="round"/>
+            <path d="M14 21h27c6 0 9 3 9 8s-3 8-9 8H23c-6 0-9 3-9 8s3 8 9 8h27" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <button class="button ghost compact language-toggle" data-language-toggle type="button">English</button>
       </div>
       <p class="eyebrow" data-i18n="login.eyebrow">Secure control plane</p>
@@ -22,7 +61,7 @@
       <p class="muted" data-i18n="login.description">Enter the server administrator token. It is sent as a Bearer token and kept only for this browser session.</p>
       <label for="admin-token" data-i18n="login.tokenLabel">Administrator token</label>
       <div class="secret-input">
-        <input id="admin-token" name="token" type="password" autocomplete="current-password" required autofocus>
+        <input id="admin-token" name="token" type="password" placeholder="Enter administrator token" data-i18n-placeholder="login.tokenPlaceholder" autocomplete="current-password" required autofocus>
         <button id="toggle-token" class="button ghost compact" type="button" aria-label="Show token" data-i18n="common.show" data-i18n-aria-label="common.show">Show</button>
       </div>
       <button class="button primary full" type="submit" data-i18n="login.signIn">Sign in</button>
@@ -32,12 +71,20 @@
 
   <div id="app" class="app-shell" hidden>
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark" aria-hidden="true">TM</div><div><strong>PortLoom</strong><span data-i18n="brand.administration">Administration</span></div></div>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <path d="M18 14v36M28 14v36M38 14v36M48 14v36" stroke="currentColor" stroke-opacity="0.42" stroke-width="4" stroke-linecap="round"/>
+            <path d="M14 21h27c6 0 9 3 9 8s-3 8-9 8H23c-6 0-9 3-9 8s3 8 9 8h27" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div><strong>PortLoom</strong><span data-i18n="brand.administration">Administration</span></div>
+      </div>
       <nav aria-label="Main navigation" data-i18n-aria-label="nav.aria">
-        <button class="nav-item active" data-view="dashboard" aria-current="page"><span aria-hidden="true">◫</span><b data-i18n="nav.dashboard">Dashboard</b></button>
-        <button class="nav-item" data-view="clients"><span aria-hidden="true">◎</span><b data-i18n="nav.clients">Clients</b></button>
-        <button class="nav-item" data-view="routes"><span aria-hidden="true">⇄</span><b data-i18n="nav.routes">Mappings</b></button>
-        <button class="nav-item" data-view="entry-nodes"><span aria-hidden="true">◇</span><b data-i18n="nav.entryNodes">Entry nodes</b></button>
+        <button class="nav-item active" data-view="dashboard" aria-current="page"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><b data-i18n="nav.dashboard">Dashboard</b></button>
+        <button class="nav-item" data-view="clients"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="7" rx="2"/><rect x="2" y="13" width="20" height="7" rx="2"/><line x1="6" y1="7.5" x2="6.01" y2="7.5"/><line x1="6" y1="16.5" x2="6.01" y2="16.5"/></svg></span><b data-i18n="nav.clients">Clients</b></button>
+        <button class="nav-item" data-view="routes"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><b data-i18n="nav.routes">Mappings</b></button>
+        <button class="nav-item" data-view="entry-nodes"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></span><b data-i18n="nav.entryNodes">Entry nodes</b></button>
       </nav>
       <div class="sidebar-footer"><span id="api-indicator" class="connection"><i></i><span data-i18n="api.unknown"> API unknown</span></span><button id="logout-button" class="button ghost full" type="button" data-i18n="common.signOut">Sign out</button></div>
     </aside>
@@ -147,11 +194,11 @@
         <label id="route-public-port-field"><span data-i18n="form.publicPort">Public port</span><input name="public_port" type="number" min="1" max="65535" placeholder="24443"><small id="route-public-port-hint" class="field-hint" data-i18n="form.publicPortWeb">Leave empty for the default 80/443.</small></label>
         <label><span data-i18n="form.localHost">Local host</span><input name="local_host" required value="127.0.0.1" placeholder="127.0.0.1"></label>
         <label><span data-i18n="form.localPort">Local port</span><input name="local_port" type="number" min="1" max="65535" required placeholder="8080"></label>
-        <label><span data-i18n="form.tunnelGroup">Tunnel group</span><input name="tunnel_group" value="web" required maxlength="80"></label>
+        <label class="span-2"><span data-i18n="form.tunnelGroup">Tunnel group</span><input name="tunnel_group" value="web" required maxlength="80"></label>
         <label id="route-strip-field" class="switch-row span-2"><input name="strip_path" type="checkbox"><span class="switch" aria-hidden="true"></span><span><strong data-i18n="form.stripPath">Strip path prefix</strong><small data-i18n="form.stripPathDescription">Remove the path prefix before forwarding to the local service.</small></span></label>
         <label class="switch-row span-2"><input name="enabled" type="checkbox" checked><span class="switch" aria-hidden="true"></span><span><strong data-i18n="form.enabled">Enabled</strong><small data-i18n="form.enabledDescription">Include this mapping in the client’s desired configuration.</small></span></label>
       </div>
-      <p class="muted" data-i18n="routes.boundaryShort">HTTP/HTTPS mappings use a domain with an optional path prefix and custom public port. TCP/UDP mappings require a public port.</p>
+      <p class="muted form-footnote" data-i18n="routes.boundaryShort">HTTP/HTTPS mappings use a domain with an optional path prefix and custom public port. TCP/UDP mappings require a public port.</p>
       <p id="route-form-error" class="form-error" role="alert" hidden></p>
       <div class="dialog-actions"><button class="button secondary" data-close-dialog type="button" data-i18n="common.cancel">Cancel</button><button class="button primary" type="submit" data-i18n="form.saveRoute">Save mapping</button></div>
     </form>
@@ -160,7 +207,7 @@
   <dialog id="token-dialog" aria-labelledby="token-dialog-title">
     <form id="token-form" class="dialog-card">
       <div class="dialog-heading"><div><p class="eyebrow" data-i18n="agent.secondHost">Client enrollment</p><h2 id="token-dialog-title" data-i18n="agent.add">Add client</h2></div><button class="icon-button" data-close-dialog type="button" aria-label="Close" data-i18n-aria-label="common.close">×</button></div>
-      <p class="muted" data-i18n="agent.description">Enter the server addresses the client can reach. PortLoom will generate a command to install the Agent on your NAS or private host.</p>
+      <p class="muted dialog-intro" data-i18n="agent.description">Enter the server addresses the client can reach. PortLoom will generate a command to install the Agent on your NAS or private host.</p>
       <div class="form-grid">
         <label class="span-2"><span data-i18n="agent.name">Client name</span><input name="name" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,63}" placeholder="home-nas"></label>
         <label class="span-2"><span data-i18n="agent.serverURL">Management URL</span><input name="server_url" type="url" required placeholder="https://example.com"></label>
@@ -176,7 +223,7 @@
   <dialog id="secret-dialog">
     <div class="dialog-card narrow">
       <div class="dialog-heading"><div><p class="eyebrow" data-i18n="secret.runInternal">Run on the internal host</p><h2 data-i18n="secret.installCommand">Agent install command</h2></div><button class="icon-button" data-close-dialog type="button" aria-label="Close" data-i18n-aria-label="common.close">×</button></div>
-      <p class="muted" data-i18n="secret.description">Copy this command to the NAS or internal Docker host. It installs only the Agent, not the Server.</p>
+      <p class="muted dialog-intro" data-i18n="secret.description">Copy this command to the NAS or internal Docker host. It installs only the Agent, not the Server.</p>
       <div class="copy-field command-field"><code id="created-token"></code><button id="copy-token-button" class="button secondary" type="button" data-i18n="common.copyCommand">Copy command</button></div>
       <div class="warning-box" data-i18n="secret.warning">The command contains a one-time credential. It expires automatically and is removed from the Agent configuration after enrollment.</div>
       <div class="dialog-actions"><button class="button primary" data-close-dialog type="button" data-i18n="common.done">Done</button></div>

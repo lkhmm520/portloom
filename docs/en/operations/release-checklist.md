@@ -11,7 +11,7 @@ This page is for maintainers. Run both baseline routing and v0.5 cutover accepta
 
 ## Artifacts and clean install
 
-Set `VERSION` to the exact v0.5 release candidate (for example `0.5.0`) first. Every image, install command, and runtime version below must use that same value.
+Set `VERSION` to the exact v0.5 release candidate (for example `0.5.1`) first. Every image, install command, and runtime version below must use that same value.
 
 - [ ] Both public installer URLs return 200, non-empty scripts, and pass `bash -n`.
 - [ ] All four `$VERSION` images exist, and dual-architecture revisions match the tag commit.

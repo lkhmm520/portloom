@@ -49,7 +49,7 @@ If uninterrupted cutover is required, wait for a tested Agent cross-version tran
 
 ## NAS-local cutover preflight
 
-Run `portloomctl plan` from the NAS to compare route inventory on two PortLoom Servers before a VPS cutover. Use the matching v0.5.0 Linux binary from the GitHub Release after it is published (verify it against `SHA256SUMS`), or build it from the candidate source:
+Run `portloomctl plan` from the NAS to compare route inventory on two PortLoom Servers before a VPS cutover. Use the matching v0.5.1 Linux binary from the GitHub Release after it is published (verify it against `SHA256SUMS`), or build it from the candidate source:
 
 ```bash
 go build -o ./portloomctl ./cmd/portloomctl
@@ -103,11 +103,11 @@ The plan sends only admin inventory `GET` requests to `/api/v1/clients` and `/ap
 | `1` | JSON `status: "blocked"`: inspect `blockers`; if inventory could not be read, the error is on stderr instead. |
 | `2` | Invalid invocation or local configuration; no inventory report. |
 
-Check the JSON `group` (present only with `--group`), expanded `hosts`, and `routes` against your intended scope. Keep reports private if they contain internal targets. **A preview is not readiness or authorization to cut over.** Inventory reads are not an atomic snapshot, and the group name and report do not pin inventory with a hash or compare-and-swap. `checks` marks SSH, service TLS, public reachability, and DNS as `not_performed`. Verify those separately before any change. `plan` always reports `execute: "unavailable"`; there is no `apply` command. The preflight does not change routes, Agents, services, or DNS. The separate Linux `switch` workflow uses its own operation configuration; it cannot apply a plan. See [v0.5.0 release notes](./release-v0.5.0.md) for its prerequisites and limits.
+Check the JSON `group` (present only with `--group`), expanded `hosts`, and `routes` against your intended scope. Keep reports private if they contain internal targets. **A preview is not readiness or authorization to cut over.** Inventory reads are not an atomic snapshot, and the group name and report do not pin inventory with a hash or compare-and-swap. `checks` marks SSH, service TLS, public reachability, and DNS as `not_performed`. Verify those separately before any change. `plan` always reports `execute: "unavailable"`; there is no `apply` command. The preflight does not change routes, Agents, services, or DNS. The separate Linux `switch` workflow uses its own operation configuration; it cannot apply a plan. See [v0.5.1 release notes](./release-v0.5.0.md) for its prerequisites and limits.
 
-## v0.4.6 → v0.5.0 Server upgrade
+## v0.4.6 → v0.5.1 Server upgrade
 
-Use a maintenance window for an existing installer-managed v0.4.6 stack. Quiesce traffic and administrative writes before the backup, and keep them quiesced until you verify the upgrade. Do not run two Servers against the same database. Until v0.5.0 artifacts are published, these are release-candidate instructions. After the first successful publication-gate transition, do not use v0.4.6 for recovery; see the interlock section below.
+Use a maintenance window for an existing installer-managed v0.4.6 stack. Quiesce traffic and administrative writes before the backup, and keep them quiesced until you verify the upgrade. Do not run two Servers against the same database. Until v0.5.1 artifacts are published, these are release-candidate instructions. After the first successful publication-gate transition, do not use v0.4.6 for recovery; see the interlock section below.
 
 Download the installer to a working directory outside the install home:
 
@@ -146,13 +146,13 @@ In the same shell, set and export `SERVER_HOME` (the original absolute install p
   PORTLOOM_GATEWAY_PORT="$SERVER_GATEWAY_PORT" "$installer" \
     --domain "$SERVER_DOMAIN" --home "$SERVER_HOME" --web-port "$SERVER_WEB_PORT" \
     --ssh-port "$SERVER_SSH_PORT" --http-port "$SERVER_HTTP_PORT" \
-    --https-port "$SERVER_HTTPS_PORT" --version 0.5.0
+    --https-port "$SERVER_HTTPS_PORT" --version 0.5.1
 )
 ```
 
 `stop` leaves the old containers in place for the offline backup. `start` resumes those same containers without recreating them or pulling images. This is required: the installer refuses stopped containers even if their immutable IDs match. Let the installer replace the running old containers; do not run `down` or start a separate Server. If the backup or its verification fails, the command stops before `start` and before upgrading; resolve the backup failure before continuing. Protect the archive (it contains credentials and SSH keys), and retain the old images identified in `images.txt` for recovery.
 
-The installer resolves and persists immutable image IDs, writes candidate configuration, creates `native-upgrade-backup-0.5.0/`, runs Compose `up -d`, and requests the real HTTPS `/healthz`. On activation failure, the installer attempts to restore the previous configuration and restart with the previous image IDs; it does not restore Server data. An existing backup directory with the same name blocks another attempt.
+The installer resolves and persists immutable image IDs, writes candidate configuration, creates `native-upgrade-backup-0.5.1/`, runs Compose `up -d`, and requests the real HTTPS `/healthz`. On activation failure, the installer attempts to restore the previous configuration and restart with the previous image IDs; it does not restore Server data. An existing backup directory with the same name blocks another attempt.
 
 On the first migration from a v0.3 install with no stream-edge value, `--disable-tcp-edge` may write `off`. A non-empty value in an existing `.env` is preserved, so later rerun flags are not a general toggle; back up and review the installed `.env`/Compose before changing it. When stream edge is enabled, allow only actual route ports—not a broad range.
 
@@ -168,14 +168,14 @@ After upgrade:
 )
 ```
 
-Confirm old web rows appear as HTTPS after migration, `/api/v1/system` reports 0.5.0, Dashboard metrics render, and test true plaintext HTTP, HTTPS, TCP, UDP, path, and extra-port routes.
+Confirm old web rows appear as HTTPS after migration, `/api/v1/system` reports 0.5.1, Dashboard metrics render, and test true plaintext HTTP, HTTPS, TCP, UDP, path, and extra-port routes.
 
 ## Migrating a v0.2.x Caddy install
 
 ```bash
 ./install-server.sh \
   --domain example.com \
-  --version 0.5.0 \
+  --version 0.5.1 \
   --migrate-native-edge
 ```
 
